@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+
+<meta name="robots" content="index, follow">
+<meta name="googlebot" content="index, follow"> 
+<meta name="bingbot" content="index, follow">
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buaksib: ศูนย์รวมข้อมูล ผลบอลสด ครบจบในที่เดียว</title>
+  <link rel="icon" type="image/jpeg" href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh-vRpP0jVaKnlTZ3FqQuhgAucFXW8mBhlNyJEKm2pi45PGMrj9VffFd6pl6PqWL-4CQHu5y5Z9Fvs_QR6VrmMCcqMX_QbWmoQN3VM3XSJDMTKmQ69Hp8qpFsCrmlXTXFODO8Zdlzw7oQ9jSsB7Ay0jRx7EN6uleBwFTy2mmy2knv1nr_OmL5mefsPtpPA/s1600/aa.jpg" />
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700;800&family=Chakra+Petch:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #080d14;
+      --surface: #0e1520;
+      --card: #121b28;
+      --border: #1e2d42;
+      --accent: #00e676;
+      --accent2: #00b0ff;
+      --accent-glow: rgba(0,230,118,0.18);
+      --text: #e8f0fe;
+      --text-muted: #7a9bbf;
+      --text-dim: #3d5470;
+      --page-num: #00e676;
+      --red: #ff4060;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Sarabun', sans-serif;
+      font-size: 17px;
+      line-height: 1.85;
+      min-height: 100vh;
+    }
+
+    /* ─── HEADER ─── */
+    header {
+      background: linear-gradient(135deg, #060b12 0%, #0a1828 60%, #0d2240 100%);
+      border-bottom: 2px solid var(--border);
+      padding: 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 30px rgba(0,0,0,0.6);
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 14px 24px;
+    }
+
+    .logo-wrap img {
+      height: 52px;
+      width: auto;
+      display: block;
+      border-radius: 8px;
+      filter: drop-shadow(0 0 10px rgba(0,230,118,0.4));
+    }
+
+    .site-name {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 2px;
+      text-shadow: 0 0 20px rgba(0,230,118,0.5);
+    }
+
+    .site-tagline {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+      margin-top: 2px;
+    }
+
+    .header-badge {
+      margin-left: auto;
+      background: var(--red);
+      color: #fff;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 4px;
+      letter-spacing: 1.5px;
+      animation: pulse-badge 1.6s ease-in-out infinite;
+    }
+
+    @keyframes pulse-badge {
+      0%, 100% { opacity: 1; box-shadow: 0 0 8px rgba(255,64,96,0.6); }
+      50%       { opacity: 0.8; box-shadow: 0 0 18px rgba(255,64,96,0.9); }
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      background: linear-gradient(170deg, #0a1828 0%, #071020 100%);
+      padding: 60px 24px 50px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(0,230,118,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-title {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: clamp(1.5rem, 4vw, 2.4rem);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.35;
+      max-width: 760px;
+      margin: 0 auto 14px;
+    }
+
+    .hero-title span {
+      color: var(--accent);
+      text-shadow: 0 0 20px rgba(0,230,118,0.5);
+    }
+
+    .hero-sub {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .hero-divider {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      margin: 20px auto 0;
+      border-radius: 2px;
+    }
+
+    /* ─── WRAPPER ─── */
+    .wrapper {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px 60px;
+    }
+
+    /* ─── PAGE CARD ─── */
+    .page-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 44px 48px;
+      margin-top: 48px;
+      position: relative;
+      transition: border-color 0.3s;
+    }
+
+    .page-card:hover { border-color: rgba(0,230,118,0.3); }
+
+    .page-number {
+      position: absolute;
+      top: -18px;
+      left: 36px;
+      background: var(--accent);
+      color: #020a04;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 20px;
+      letter-spacing: 2px;
+    }
+
+    /* ─── ARTICLE CONTENT ─── */
+    .article-content h2 {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--accent2);
+      margin: 28px 0 14px;
+      padding-left: 14px;
+      border-left: 3px solid var(--accent);
+      line-height: 1.4;
+    }
+
+    .article-content h2:first-child { margin-top: 0; }
+
+    .article-content p {
+      color: var(--text);
+      margin-bottom: 16px;
+      font-weight: 300;
+    }
+
+    .article-content ul {
+      list-style: none;
+      padding-left: 0;
+      margin-bottom: 16px;
+    }
+
+    .article-content ul li {
+      padding: 6px 0 6px 26px;
+      position: relative;
+      color: var(--text);
+      font-weight: 300;
+    }
+
+    .article-content ul li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 0.85em;
+      top: 8px;
+    }
+
+    /* ─── ARTICLE IMAGE ─── */
+    .article-image {
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      margin: 28px 0;
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 40px rgba(0,0,0,0.5);
+    }
+
+    .article-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .article-image:hover img { transform: scale(1.02); }
+
+    .article-image figcaption {
+      background: var(--surface);
+      padding: 10px 16px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      text-align: center;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ─── LINKS ─── */
+    a.kw-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 700;
+      border-bottom: 1px dashed rgba(0,230,118,0.4);
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    a.kw-link:hover {
+      color: #fff;
+      border-color: var(--accent);
+      text-shadow: 0 0 12px rgba(0,230,118,0.5);
+    }
+
+    /* ─── PAGE SEPARATOR ─── */
+    .page-separator {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 56px 0 0;
+      opacity: 0.35;
+    }
+
+    .page-separator::before,
+    .page-separator::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--text-dim), transparent);
+    }
+
+    .page-separator span {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.7rem;
+      color: var(--text-dim);
+      letter-spacing: 3px;
+      white-space: nowrap;
+    }
+
+    /* ─── SUMMARY BOX ─── */
+    .summary-box {
+      background: linear-gradient(135deg, rgba(0,230,118,0.06), rgba(0,176,255,0.05));
+      border: 1px solid rgba(0,230,118,0.2);
+      border-radius: 12px;
+      padding: 22px 28px;
+      margin-top: 20px;
+    }
+
+    .summary-box ul li::before { color: var(--accent2); content: '✓  '; font-weight: bold; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #060b12;
+      border-top: 2px solid var(--border);
+      padding: 52px 24px 32px;
+      margin-top: 80px;
+    }
+
+    .footer-inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.8fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .footer-brand img {
+      height: 44px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+      filter: drop-shadow(0 0 8px rgba(0,230,118,0.3));
+    }
+
+    .footer-brand p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      max-width: 280px;
+    }
+
+    .footer-col h4 {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 2px;
+      margin-bottom: 18px;
+      text-transform: uppercase;
+    }
+
+    .footer-col ul { list-style: none; }
+
+    .footer-col ul li { margin-bottom: 10px; }
+
+    .footer-col ul li a {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-col ul li a:hover { color: var(--accent); }
+
+    .footer-bottom {
+      padding-top: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-bottom p {
+      font-size: 0.82rem;
+      color: var(--text-dim);
+    }
+
+    .footer-bottom .live-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: var(--accent);
+      font-family: 'Chakra Petch', sans-serif;
+      letter-spacing: 1px;
+    }
+
+    .live-dot::before {
+      content: '';
+      width: 7px;
+      height: 7px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: pulse-badge 1.4s infinite;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 680px) {
+      .page-card { padding: 36px 22px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+      .header-inner { gap: 12px; }
+      .site-name { font-size: 1.15rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ════════════ HEADER ════════════ -->
+<header>
+  <div class="header-inner">
+    <div class="logo-wrap">
+      <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh-vRpP0jVaKnlTZ3FqQuhgAucFXW8mBhlNyJEKm2pi45PGMrj9VffFd6pl6PqWL-4CQHu5y5Z9Fvs_QR6VrmMCcqMX_QbWmoQN3VM3XSJDMTKmQ69Hp8qpFsCrmlXTXFODO8Zdlzw7oQ9jSsB7Ay0jRx7EN6uleBwFTy2mmy2knv1nr_OmL5mefsPtpPA/s1600/aa.jpg" alt="Buaksib Logo" />
+    </div>
+    <div>
+      <div class="site-name">BUAKSIB</div>
+      <div class="site-tagline">ศูนย์รวมข้อมูลฟุตบอลครบจบในที่เดียว</div>
+    </div>
+    <div class="header-badge">● LIVE</div>
+  </div>
+</header>
+
+<!-- ════════════ HERO ════════════ -->
+<div class="hero">
+  <h1 class="hero-title">Buaksib: ศูนย์รวมข้อมูล <span>ผลบอลสด</span><br>ครบจบในที่เดียวสำหรับคอบอลยุคใหม่</h1>
+  <p class="hero-sub">ข้อมูลแม่นยำ อัปเดตเรียลไทม์ ครอบคลุมทุกลีกทั่วโลก</p>
+  <div class="hero-divider"></div>
+</div>
+
+<!-- ════════════ WRAPPER ════════════ -->
+<div class="wrapper">
+
+  <!-- ═══ PAGE 1 ═══ -->
+  <div class="page-card">
+    <div class="page-number">PAGE 01</div>
+    <div class="article-content">
+      <p>ในยุคดิจิทัลที่ทุกอย่างขับเคลื่อนด้วยความรวดเร็ว การติดตามข่าวสารและผลการแข่งขันฟุตบอลไม่ใช่เรื่องยากอีกต่อไป โดยเฉพาะสำหรับแฟนบอลตัวจริงที่ต้องการอัปเดต <a href="https://ผลบอลสด-ไทย.com" class="kw-link" rel="dofollow"><strong>ผลบอลสด</strong></a>, ผล บอล ภาษา ไทย, และ บ้านผลบอลสด อย่างแม่นยำและทันเวลา เว็บไซต์ Buaksib ได้ก้าวขึ้นมาเป็นหนึ่งในแพลตฟอร์มชั้นนำที่ตอบโจทย์ทุกความต้องการของคนรักฟุตบอลอย่างครบถ้วน</p>
+
+      <h2>ทำไมต้องติดตาม ผลบอลสด กับ Buaksib?</h2>
+      <p>Buaksib คือเว็บไซต์ที่ถูกออกแบบมาเพื่อตอบสนองความต้องการของแฟนบอลยุคใหม่โดยเฉพาะ ไม่ว่าจะเป็นการเช็ค ผล บอล สด ไทย, ตารางคะแนน, โปรแกรมการแข่งขัน หรือข่าวสารในวงการฟุตบอล ทุกอย่างถูกรวบรวมไว้อย่างครบครันในที่เดียว</p>
+      <p>ความโดดเด่นของ Buaksib คือการรายงาน ผลบอลสดวันนี้ แบบเรียลไทม์ ที่มีความแม่นยำสูงและรวดเร็ว ทำให้คุณไม่พลาดทุกจังหวะสำคัญของเกม ไม่ว่าคุณจะอยู่ที่ไหน เพียงแค่มีอินเทอร์เน็ต คุณก็สามารถเข้าถึงข้อมูลได้ทันทีผ่านมือถือหรือแท็บเล็ต</p>
+    </div>
+  </div>
+
+  <div class="page-separator"><span>◆ ◆ ◆</span></div>
+
+  <!-- ═══ PAGE 2 ═══ -->
+  <div class="page-card">
+    <div class="page-number">PAGE 02</div>
+    <div class="article-content">
+      <h2>ผลบอลสด ภาษาไทย เข้าใจง่าย ใช้งานสะดวก</h2>
+      <p>หนึ่งในจุดเด่นที่ทำให้ Buaksib ได้รับความนิยมอย่างมาก คือการนำเสนอ <a href="https://ผลบอลสด-ไทย.com" class="kw-link" rel="dofollow"><strong>ผล บอล ภาษา ไทย</strong></a> ที่อ่านง่าย เข้าใจได้ทันที ไม่ต้องแปลหรือเสียเวลาเรียนรู้รูปแบบใหม่ เหมาะสำหรับแฟนบอลชาวไทยทุกเพศทุกวัย</p>
+      <p>เว็บไซต์ยังมีการจัดหมวดหมู่ข้อมูลอย่างเป็นระบบ ไม่ว่าจะเป็นลีกดังระดับโลก เช่น พรีเมียร์ลีก ลาลีกา บุนเดสลีกา หรือไทยลีก คุณสามารถค้นหา <a href="https://ผลบอลสด-ไทย.com" class="kw-link" rel="dofollow"><strong>บ้าน-ผล-บอลสด</strong></a> ได้อย่างสะดวกและรวดเร็ว</p>
+
+      <figure class="article-image">
+        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEheLmM9a0hgpVOpKlVos5TqFRZQW42vtu54r7rheqNVAlgaG0zPGMYHvxxanvN5LSme5gDhA7PFBr45Vq42c3Atp2RZn6i-MPv34x0quu1qXCQEOxlCAvQZxpKC_kHFOyKMdeiaEGJSYUCdNEEZu8GBqX24LPHZgFG5wNlrvst5ue0Y9kmvj5lGCv8Bc3o/w640-h426/1.png" alt="Buaksib ผลบอลสด" loading="lazy" />
+        <figcaption>Buaksib — แพลตฟอร์มผลบอลสดอันดับ 1 สำหรับแฟนบอลชาวไทย</figcaption>
+      </figure>
+
+      <h2>ครบทุกข้อมูล บ้านผลบอลสด ที่แฟนบอลต้องการ</h2>
+      <p>Buaksib ไม่ได้เป็นเพียงเว็บไซต์รายงานผลการแข่งขันเท่านั้น แต่ยังเป็นแหล่งรวมข้อมูลฟุตบอลที่ครบวงจร ไม่ว่าจะเป็น:</p>
+      <ul>
+        <li>ผลบอลสดย้อนหลัง เช่น ผลบอลสดเมื่อคืน</li>
+        <li>ตารางการแข่งขัน ของทุกลีกดัง</li>
+        <li>บทวิเคราะห์บอล และทรรศนะจากผู้เชี่ยวชาญ</li>
+        <li>ข่าวฟุตบอลล่าสุด ทั้งในและต่างประเทศ</li>
+      </ul>
+      <p>ทั้งหมดนี้ทำให้ Buaksib กลายเป็น <a href="https://ผลบอลสด-ไทย.com" class="kw-link" rel="dofollow"><strong>บ้านผลบอลสด</strong></a> ที่แฟนบอลไว้วางใจและเข้ามาใช้งานเป็นประจำ</p>
+    </div>
+  </div>
+
+  <div class="page-separator"><span>◆ ◆ ◆</span></div>
+
+  <!-- ═══ PAGE 3 ═══ -->
+  <div class="page-card">
+    <div class="page-number">PAGE 03</div>
+    <div class="article-content">
+      <h2>อัปเดตเร็ว แม่นยำ ทันใจ ตลอด 24 ชั่วโมง</h2>
+      <p>สิ่งที่ทำให้ Buaksib แตกต่างจากเว็บไซต์อื่นคือความรวดเร็วในการอัปเดตข้อมูล ไม่ว่าจะเป็น <a href="https://ผลบอลสด-ไทย.com" class="kw-link" rel="dofollow"><strong>ผล บอล สด ไทย</strong></a> หรือการแข่งขันจากลีกต่างประเทศ ระบบของเว็บไซต์ถูกพัฒนาให้สามารถรายงานผลได้แบบวินาทีต่อวินาที</p>
+      <p>คุณสามารถติดตามการแข่งขันได้ตลอด 24 ชั่วโมง ไม่ว่าจะเป็นช่วงกลางวันหรือกลางคืน ทำให้ไม่พลาดทุกแมตช์สำคัญของทีมโปรด</p>
+
+      <h2>ข่าวฟุตบอลออนไลน์ อัดแน่นทุกวัน</h2>
+      <p>นอกจาก ผลบอลสด แล้ว Buaksib ยังเป็นแหล่งรวม ข่าวฟุตบอลออนไลน์ ที่ครบถ้วนและทันสมัย ไม่ว่าจะเป็น:</p>
+      <ul>
+        <li>ข่าวนักเตะย้ายทีม</li>
+        <li>ข่าวอัปเดตสโมสร</li>
+        <li>บทสัมภาษณ์และเบื้องหลังวงการ</li>
+        <li>ข่าวกีฬาออนไลน์อื่นๆ ที่เกี่ยวข้อง</li>
+      </ul>
+      <p>ทุกข่าวถูกคัดสรรและนำเสนออย่างมืออาชีพ ทำให้แฟนบอลได้รับข้อมูลที่ถูกต้องและเชื่อถือได้</p>
+    </div>
+  </div>
+
+  <div class="page-separator"><span>◆ ◆ ◆</span></div>
+
+  <!-- ═══ PAGE 4 ═══ -->
+  <div class="page-card">
+    <div class="page-number">PAGE 04</div>
+    <div class="article-content">
+      <h2>รองรับทุกอุปกรณ์ ใช้งานง่าย</h2>
+      <p>Buaksib ถูกออกแบบให้รองรับการใช้งานบนทุกอุปกรณ์ ไม่ว่าจะเป็น:</p>
+      <ul>
+        <li>สมาร์ตโฟน</li>
+        <li>แท็บเล็ต</li>
+        <li>คอมพิวเตอร์</li>
+      </ul>
+      <p>หน้าเว็บไซต์โหลดเร็ว ใช้งานง่าย ไม่ซับซ้อน คุณสามารถเข้าดู ผล บอล สด ได้ทันทีโดยไม่ต้องสมัครสมาชิก</p>
+
+      <h2>วิเคราะห์บอลวันนี้ และทรรศนะบอลแม่นๆ</h2>
+      <p>สำหรับคอบอลสายวิเคราะห์ Buaksib ยังมีบทความ ทรรศนะบอล ที่แม่นยำและน่าสนใจจากผู้เชี่ยวชาญ ช่วยให้คุณสามารถวิเคราะห์เกมได้ลึกขึ้น ไม่ว่าจะเป็น:</p>
+      <ul>
+        <li>ฟอร์มทีมล่าสุด</li>
+        <li>สถิติการพบกัน</li>
+        <li>ความพร้อมของนักเตะ</li>
+        <li>แนวโน้มผลการแข่งขัน</li>
+      </ul>
+      <p>ทั้งหมดนี้ช่วยเพิ่มอรรถรสในการติดตามฟุตบอล และทำให้การดูบอลสนุกยิ่งขึ้น</p>
+    </div>
+  </div>
+
+  <div class="page-separator"><span>◆ ◆ ◆</span></div>
+
+  <!-- ═══ PAGE 5 ═══ -->
+  <div class="page-card">
+    <div class="page-number">PAGE 05</div>
+    <div class="article-content">
+      <h2>ผลบอลสดเมื่อคืน และข้อมูลย้อนหลังครบถ้วน</h2>
+      <p>บางครั้งคุณอาจพลาดการชมการแข่งขันสด Buaksib จึงมีบริการ ดู ผลบอลสดเมื่อคืน และข้อมูลย้อนหลังอย่างละเอียด ไม่ว่าจะเป็น:</p>
+      <ul>
+        <li>สกอร์การแข่งขัน</li>
+        <li>รายชื่อผู้ทำประตู</li>
+        <li>สถิติสำคัญของเกม</li>
+      </ul>
+      <p>ทำให้คุณสามารถติดตามทุกความเคลื่อนไหวได้แม้จะไม่ได้ดูสด</p>
+
+      <h2>เว็บไซต์อันดับต้นๆ ที่แฟนบอลทั่วโลกยอมรับ</h2>
+      <p>ด้วยคุณภาพของข้อมูลและการให้บริการที่ยอดเยี่ยม Buaksib ได้รับการยอมรับว่าเป็นหนึ่งในเว็บไซต์ บ้านผลบอลสด ที่ดีที่สุด มีผู้เข้าใช้งานจำนวนมากจากทั่วโลก ความน่าเชื่อถือของเว็บไซต์มาจาก:</p>
+      <ul>
+        <li>ความแม่นยำของข้อมูล</li>
+        <li>การอัปเดตที่รวดเร็ว</li>
+        <li>เนื้อหาที่ครบถ้วนและมีคุณภาพ</li>
+      </ul>
+
+      <h2>สรุป: Buaksib ตัวจริงเรื่อง ผลบอลสด</h2>
+      <p>หากคุณกำลังมองหาเว็บไซต์ที่ให้บริการ ผลบอลสด, ผล บอล ภาษา ไทย, และ บ้าน-ผล-บอลสด อย่างครบถ้วน Buaksib คือคำตอบที่ดีที่สุด</p>
+      <p>ไม่ว่าคุณจะเป็นแฟนบอลลีกไหน ทีมอะไร หรืออยู่ที่ใดในโลก เพียงแค่เข้ามาที่ Buaksib คุณก็จะได้รับข้อมูลที่:</p>
+
+      <div class="summary-box">
+        <ul>
+          <li>รวดเร็ว</li>
+          <li>แม่นยำ</li>
+          <li>ครบถ้วน</li>
+        </ul>
+        <p style="margin-top:14px; font-size:0.95rem; color:var(--text-muted);">พร้อมทั้งข่าวสารและบทวิเคราะห์ที่ช่วยให้คุณเข้าใจเกมฟุตบอลได้ลึกยิ่งขึ้น</p>
+        <p style="margin-top:12px; font-weight:600; color:var(--accent); font-family:'Chakra Petch',sans-serif; font-size:0.95rem;">Buaksib — บ้านของคนรักฟุตบอล ที่รวมทุกเรื่องของ ผลบอลสด ไว้ในที่เดียว</p>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end .wrapper -->
+
+<!-- ════════════ FOOTER ════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh-vRpP0jVaKnlTZ3FqQuhgAucFXW8mBhlNyJEKm2pi45PGMrj9VffFd6pl6PqWL-4CQHu5y5Z9Fvs_QR6VrmMCcqMX_QbWmoQN3VM3XSJDMTKmQ69Hp8qpFsCrmlXTXFODO8Zdlzw7oQ9jSsB7Ay0jRx7EN6uleBwFTy2mmy2knv1nr_OmL5mefsPtpPA/s1600/aa.jpg" alt="Buaksib" />
+        <p>Buaksib คือศูนย์รวมข้อมูลฟุตบอลครบวงจร อัปเดตผลบอลสดเรียลไทม์ ข่าวฟุตบอล บทวิเคราะห์ และตารางคะแนนจากทุกลีกทั่วโลก</p>
+      </div>
+      <div class="footer-col">
+        <h4>ลีกยอดนิยม</h4>
+        <ul>
+          <li><a href="#">พรีเมียร์ลีก</a></li>
+          <li><a href="#">ลาลีกา</a></li>
+          <li><a href="#">บุนเดสลีกา</a></li>
+          <li><a href="#">ไทยลีก</a></li>
+          <li><a href="#">ยูฟ่า แชมเปียนส์ลีก</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>ข้อมูล</h4>
+        <ul>
+          <li><a href="#">ผลบอลสดวันนี้</a></li>
+          <li><a href="#">ผลบอลสดเมื่อคืน</a></li>
+          <li><a href="#">ตารางคะแนน</a></li>
+          <li><a href="#">วิเคราะห์บอล</a></li>
+          <li><a href="#">ข่าวฟุตบอล</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Buaksib. สงวนลิขสิทธิ์ทุกประการ</p>
+      <div class="live-dot">LIVE UPDATE 24/7</div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
